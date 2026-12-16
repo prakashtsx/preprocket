@@ -1,3 +1,6 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+
+# Keep pnpm symlinks short enough for directory enumeration on NTFS.
+virtualStoreDirMaxLength: 60

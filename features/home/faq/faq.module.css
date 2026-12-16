@@ -1,0 +1,34 @@
+@media (prefers-reduced-motion: no-preference) {
+  .questions [data-slot="accordion-content"] {
+    animation: expand .24s ease-out;
+  }
+  .questions [data-slot="accordion-content"][data-state="closed"] {
+    animation: collapse .18s ease-in;
+  }
+  .mascot { animation: arrive .55s ease-out; }
+  .float { animation: breathe 5.5s ease-in-out infinite; }
+  .question { animation: reveal .42s ease-out both; }
+  .mascot[data-running=false], .mascot[data-running=false] .float,
+  .mascot[data-running=false] .question { animation-play-state: paused; }
+}
+
+@keyframes expand {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes collapse {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+@keyframes arrive {
+  from { transform: translateY(8px); opacity: .65; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.008); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(6px) rotate(-10deg); }
+  to { opacity: 1; transform: translateY(0) rotate(9deg); }
+}

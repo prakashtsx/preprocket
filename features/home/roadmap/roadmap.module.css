@@ -1,0 +1,58 @@
+.wave {
+  position: relative;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  --play: paused;
+  --cycle: 8s;
+}
+
+.wave[data-running=true] { --play: running; }
+
+.icon {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: clamp(3.25rem, 5.5vw, 4.5rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 28%;
+  border: 1px solid color-mix(in srgb, var(--foreground) 19%, transparent);
+  background: var(--background);
+  box-shadow: 0 4px 10px rgb(0 0 0 / .06);
+}
+
+.beam [data-pulse] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .beam [data-pulse] {
+    display: block;
+    animation: travel var(--cycle) linear infinite;
+    animation-play-state: var(--play);
+  }
+
+  .icon::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid currentColor;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    box-shadow: 0 0 12px color-mix(in srgb, currentColor 15%, transparent);
+    animation: illuminate var(--cycle) linear infinite;
+    animation-delay: inherit;
+    animation-play-state: var(--play);
+  }
+}
+
+/* The pulse center covers 320 units per loop. At 40 units per second
+   it reaches each 100-unit stage 2.5s apart, starting at 0.25s. */
+@keyframes travel {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: -300; }
+}
+
+@keyframes illuminate {
+  0%, 100% { opacity: .34; }
+  3.125% { opacity: .9; }
+  12%, 96% { opacity: 0; }
+}

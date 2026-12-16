@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" fill="#f4f4f5" font-family="Arial, sans-serif" font-size="17">
+  <title>Illustrative PrepRocket study dashboard</title>
+  <defs>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#ddd" stop-opacity=".22"/><stop offset="1" stop-color="#ddd" stop-opacity="0"/>
+    </linearGradient>
+    <path id="curve" d="M300 311 Q340 310 373 290 T453 277 T536 249 T600 236 T681 215 T765 188"/>
+    <g id="check" stroke="#171717" stroke-width="2">
+      <circle r="11"/><path d="m-5 0 4 4 6-8" fill="none"/>
+    </g>
+    <circle id="open" r="10" stroke="#666" stroke-width="2" fill="none"/>
+  </defs>
+  <rect width="1200" height="700" fill="#0b0b0e"/>
+  <rect width="230" height="700" fill="#121214"/>
+  <path d="M230 0v700" stroke="#303033"/>
+  <g transform="translate(26 31) scale(.8)">
+    <path fill-rule="evenodd" d="M38 2C28 2 19 6 13 14l-7 1-5 6 10 1 7 7 1 10 6-5 1-7C34 21 38 12 38 2ZM29 14a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>
+    <path d="m10 25 2 2-9 9-2-2zm5 5 2 2-6 6-2-2z"/>
+  </g>
+  <text x="66" y="55" font-size="23" font-weight="bold" letter-spacing="-1">PrepRocket</text>
+  <rect x="16" y="114" width="198" height="46" rx="9" fill="#29292d"/>
+  <g fill="none" stroke="#bbb" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M34 129h7v7h-7z m11 0h7v7h-7z M34 140h7v7h-7z m11 0h7v7h-7z"/>
+    <path d="m39 182-7 7 7 7m7-14 7 7-7 7m-3-17-3 20"/>
+    <path d="M33 232h6l4 2 4-2h6v16h-6l-4 2-4-2h-6zm10 2v16"/>
+    <path d="M35 284h16v19l-8-5-8 5zM34 356v-17h18v17zM34 344h18m-14-8v6m10-6v6"/>
+  </g>
+  <text x="68" y="144">Overview</text>
+  <g fill="#babac0">
+    <text x="68" y="195">DSA practice</text><text x="68" y="247">Core CS</text>
+    <text x="68" y="299">Bookmarks</text><text x="68" y="352">Revision</text>
+  </g>
+  <text x="268" y="69" font-size="32" font-weight="bold" letter-spacing="-1">Preparation overview</text>
+  <text x="1156" y="63" text-anchor="end" fill="#aaa" font-size="14" letter-spacing="2">ILLUSTRATIVE PREVIEW</text>
+  <g fill="#141416" stroke="#303033">
+    <rect x="268" y="114" width="534" height="275" rx="18"/>
+    <rect x="824" y="114" width="338" height="275" rx="18"/>
+    <rect x="268" y="412" width="534" height="250" rx="18"/>
+    <rect x="824" y="412" width="338" height="250" rx="18"/>
+  </g>
+  <g font-size="20" font-weight="bold">
+    <text x="298" y="159">Weekly activity</text><text x="852" y="159">Topic progress</text>
+    <text x="298" y="457">Today’s study plan</text><text x="852" y="457">Revision list</text>
+  </g>
+  <path stroke="#383838" stroke-dasharray="4 6" d="M300 198h465M300 240h465M300 282h465M300 324h465"/>
+  <path d="M300 311 Q340 310 373 290 T453 277 T536 249 T600 236 T681 215 T765 188V325H300Z" fill="url(#shade)"/>
+  <use href="#curve" stroke="white" stroke-width="3" fill="none"/>
+  <circle cx="765" cy="188" r="6"/>
+  <text y="356" fill="#aaa" font-size="14"><tspan x="296">Mon</tspan><tspan x="373">Tue</tspan><tspan x="447">Wed</tspan><tspan x="527">Thu</tspan><tspan x="607">Fri</tspan><tspan x="680">Sat</tspan><tspan x="744">Sun</tspan></text>
+  <text x="852" y="213">Arrays</text><text x="852" y="276">Trees</text><text x="852" y="339">Databases</text>
+  <g stroke-width="7" stroke-linecap="round">
+    <path d="M855 231h275M855 294h275M855 357h275" stroke="#343436"/>
+    <path d="M855 231h202M855 294h112M855 357h158" stroke="#ddd"/>
+  </g>
+  <path d="M298 538h470M298 592h470M852 538h280M852 592h280" stroke="#303033"/>
+  <use href="#check" x="310" y="508"/><use href="#open" x="310" y="566"/><use href="#open" x="310" y="620"/>
+  <text x="338" y="514">Binary search</text><text x="338" y="572">Database transactions</text><text x="338" y="626">Tree traversal</text>
+  <g text-anchor="end" fill="#aaa" font-size="15"><text x="766" y="514">DSA</text><text x="766" y="572">Core CS</text><text x="766" y="626">DSA</text></g>
+  <text x="852" y="514">Two pointers</text><text x="852" y="572">SQL joins</text><text x="852" y="626">Process scheduling</text>
+</svg>
