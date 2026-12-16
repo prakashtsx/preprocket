@@ -1,0 +1,41 @@
+.field {
+  container-type: size;
+  mask-image: linear-gradient(transparent, black 14%, black 57%, transparent 81%);
+}
+
+.field > span {
+  position: absolute;
+  top: -2%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: meteor linear infinite paused;
+}
+
+.field[data-running] > span {
+  animation-play-state: running;
+}
+
+.field > span::after {
+  content: "";
+  position: absolute;
+  width: clamp(44px, 7cqw, 108px);
+  height: 1px;
+  background: linear-gradient(to right, currentColor, transparent);
+  opacity: 0.65;
+}
+
+@keyframes meteor {
+  from { transform: rotate(-145deg) translateX(0); opacity: 0.85; }
+  70% { opacity: 0.8; }
+  to { transform: rotate(-145deg) translateX(-160cqh); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .field > span:nth-child(n + 12) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field > span { animation: none; }
+}

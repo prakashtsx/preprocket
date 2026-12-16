@@ -5,7 +5,10 @@ engineering standard. Inspect existing code, relevant specifications and decisio
 
 - For major work, specify and clarify outcomes, obtain approval, plan, break down tasks
   and run Spec Kit analysis before coding. Resolve conflicts with the human developer.
-- Use pnpm only. Follow the approved stack and keep changes within scope.
+- Follow the approved stack and keep changes within scope.
+- Use pnpm exclusively for dependencies and project scripts. The generated Next.js
+  feedback instruction below uses npx --no-install only to invoke an installed CLI
+  when feedback is warranted. It does not authorize package installation.
 - Include relevant test tasks even when template examples label tests optional.
   Check the Definition of Done and report files changed, actual results, assumptions
   and open issues. Never report skipped checks as passing.
