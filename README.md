@@ -4,8 +4,11 @@ PrepRocket is a placement preparation platform for students pursuing software en
 roles at service companies, multinational companies and other employers.
 
 The [PrepRocket Constitution](.specify/memory/constitution.md) governs engineering decisions,
-feature planning and review. Version 1.0.0 was ratified on 2026-12-16. The repository
-currently contains a Next.js App Router starter and GitHub Spec Kit configuration.
+feature planning and review. Version 1.1.0 approves shadcn/ui for functional components
+and Magic UI for visual enhancements and animation. Use Motion only when an approved
+component requires it.
+
+The repository currently contains a Next.js App Router starter and GitHub Spec Kit configuration.
 Product requirements are pending.
 
 ## Local development

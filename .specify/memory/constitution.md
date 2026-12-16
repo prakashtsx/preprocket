@@ -11,9 +11,15 @@ departure from a recommendation in the plan or review. MAY permits a choice.
 
 ### I. Approved technology
 
-- Use Next.js App Router with strict TypeScript, Tailwind CSS and shadcn/ui. Use Clerk
+- Use Next.js App Router with strict TypeScript and Tailwind CSS. Use Clerk
   for identity, Supabase PostgreSQL and Storage for persistence, the Supabase JavaScript
   SDK for application database operations and Zod for input validation.
+- Use shadcn/ui for accessible, functional application components. Magic UI is the
+  primary library for visual enhancements and animation. Use Motion only where an
+  approved component requires it.
+- Import only components required by an approved feature specification. Before adopting
+  a third-party component, verify its license, attribution requirements and compatibility
+  with the current stack and dependencies. Record the findings in the feature plan.
 - Use pnpm, Vitest, Playwright, GitHub, GitHub Spec Kit and Vercel for package management,
   unit tests, end-to-end tests, version control, development workflow and deployment.
   Dependencies MUST have stable, compatible releases. Add them only when needed.
@@ -47,8 +53,22 @@ icons and interaction patterns across pages. Support light and dark themes and m
 tablet and desktop layouts. Follow WCAG practices for semantics, contrast, keyboard use,
 visible focus, labeled fields and accessible validation feedback. Specify and verify
 loading (including skeletons where useful), empty, error, success and recovery states.
-Navigation SHOULD keep the next learning action apparent. Avoid distracting animation,
-excess gradients and clutter so students can focus on learning.
+Both libraries MUST follow the same global design tokens and interaction conventions.
+Use shadcn/ui for controls such as forms, dialogs and menus. For approved visual features,
+use Magic UI for premium landing page experiences, background patterns, bento grids,
+animated statistics and interactive cards. Subtle dotted or grid backgrounds SHOULD be
+preferred where they improve visual structure without reducing readability.
+
+Keep learning interfaces distraction-free. Navigation SHOULD make the next learning
+action apparent. Avoid excessive animation, gradients and clutter. Respect
+`prefers-reduced-motion` by removing nonessential motion and providing equivalent static
+content. For example, show the final statistic immediately. All information and actions
+MUST remain available without animation or hover.
+
+Verify enhancements in both themes and across supported screen sizes. Preserve keyboard
+access, focus visibility and contrast. Reuse shared styles and isolate interactive code
+to keep components maintainable. Check client JavaScript cost and rendering performance
+before accepting an effect that could slow a learning task.
 
 ### V. One trusted identity
 
@@ -177,6 +197,8 @@ Record evidence in the review and explain any inapplicable item.
       ownership and data isolation checks.
 - [ ] Responsive layouts, both themes, accessibility and loading, error, empty and
       success states have been verified for affected interfaces.
+- [ ] For visual enhancements, verify reduced-motion behavior, design consistency and
+      performance. Confirm third-party license and compatibility checks where applicable.
 - [ ] Linting, strict TypeScript checks, relevant tests and the production build have
       actually passed before merge. Missing or blocked checks remain open.
 - [ ] Required migrations, generated types, specifications and documentation are current.
@@ -200,4 +222,4 @@ Use semantic versioning. MAJOR removes or incompatibly redefines a principle or 
 MINOR introduces a principle or section or materially expands compatible guidance.
 PATCH clarifies wording or corrects errors without changing obligations.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-16
+**Version**: 1.1.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-16
