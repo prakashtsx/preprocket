@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PrepRocket
 
-## Getting Started
+PrepRocket is a placement preparation platform for students pursuing software engineering
+roles at service companies, multinational companies and other employers.
 
-First, run the development server:
+The [PrepRocket Constitution](.specify/memory/constitution.md) governs engineering decisions,
+feature planning and review. Version 1.0.0 was ratified on 2026-12-16. The repository
+currently contains a Next.js App Router starter and GitHub Spec Kit configuration.
+Product requirements are pending.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+## Local development
+
+Use the pnpm version declared in [package.json](package.json). From the repository root,
+install the locked dependencies and start the development server.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000) or the address printed by Next.js.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Run `pnpm lint` for ESLint.
+- Run `pnpm exec tsc --noEmit` for strict TypeScript checks.
+- Run `pnpm build` for a production build.
 
-## Learn More
+Vitest and Playwright are approved for future feature work. This starter has no test
+scripts yet. Use the [Definition of Done](.specify/memory/constitution.md#definition-of-done)
+to assess readiness for review.
 
-To learn more about Next.js, take a look at the following resources:
+## Contributing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Read [AGENTS.md](AGENTS.md) for repository instructions. Follow the
+[Spec Kit workflow](.specify/memory/constitution.md#workflow-and-review) for major features.
+Obtain user authorization before pushing, merging or deploying.

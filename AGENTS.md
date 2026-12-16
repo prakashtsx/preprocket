@@ -1,3 +1,17 @@
+# PrepRocket agent guidance
+
+Read the [project constitution](.specify/memory/constitution.md) as the authoritative
+engineering standard. Inspect existing code, relevant specifications and decisions first.
+
+- For major work, specify and clarify outcomes, obtain approval, plan, break down tasks
+  and run Spec Kit analysis before coding. Resolve conflicts with the human developer.
+- Use pnpm only. Follow the approved stack and keep changes within scope.
+- Include relevant test tasks even when template examples label tests optional.
+  Check the Definition of Done and report files changed, actual results, assumptions
+  and open issues. Never report skipped checks as passing.
+- Obtain explicit approval for significant decisions or destructive operations.
+  Do not push, merge or deploy without user authorization.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
