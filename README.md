@@ -8,8 +8,13 @@ feature planning and review. Version 1.1.0 approves shadcn/ui for functional com
 and Magic UI for visual enhancements and animation. Use Motion only when an approved
 component requires it.
 
-The repository currently contains a Next.js App Router starter and GitHub Spec Kit configuration.
-Product requirements are pending.
+## Local authentication
+
+Use the linked Clerk development application with Google and email verification codes.
+Provision the two variables listed in `.env.example` in ignored local configuration.
+Never commit real credentials. Start with `pnpm dev` and open `/sign-in` or `/sign-up`.
+The private welcome page at `/dashboard` requires a verified session.
+See the [validation guide](specs/002-authentication/quickstart.md) for test scope.
 
 ## Local development
 

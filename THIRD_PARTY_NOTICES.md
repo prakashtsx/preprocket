@@ -4747,3 +4747,9 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+## Feature 002 authentication
+
+[Clerk Next.js SDK](https://www.npmjs.com/package/@clerk/nextjs/v/7.15.1) 7.15.1
+and [Clerk UI](https://www.npmjs.com/package/@clerk/ui/v/1.47.6) 1.47.6 are
+MIT-licensed. Preserve their distributed copyright and license notices.

@@ -14,6 +14,8 @@
     "check": "pnpm lint && pnpm typecheck && vitest run && pnpm build"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.15.1",
+    "@clerk/ui": "1.47.6",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "1.92.0",
