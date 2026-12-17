@@ -6,18 +6,48 @@ test("ordered Home and immediate actions without JavaScript", async ({ browser }
   await expect(page.locator("body > header, main > section, body > footer").evaluateAll(
     nodes => nodes.map(node => node.id || node.localName)
   )).resolves.toEqual(["header", "hero", "preview", "companies", "features", "journey", "faq", "contributors", "footer"]);
-  await expect(page.locator("h1")).toHaveText("Launch your career with PrepRocket.");
+  await expect(page.locator("h1")).toHaveText("Launch your career. Rise with PrepRocket.");
+  const hero = page.locator("#hero");
+  await expect(hero).toContainText("Your future starts here.");
+  await expect(hero).toContainText("From your first line of code to your first offer letter. One platform for your entire placement journey.");
+  await expect(hero).toContainText("Currently in preview · Learning features coming soon");
   const start = page.locator("#hero").getByRole("link", {name: /Start preparing/i});
   await expect(start).toBeVisible();
   await expect(start).toHaveAttribute("href", "/sign-up");
   await expect(start).toContainText("Coming soon");
   await expect(page.locator("#contributors h3")).toHaveText(["Kaish","Ravi Kishan","Vishnukant","Sonu"]);
   await expect(page.locator("#invitation")).toHaveCount(0);
-  await expect(page.getByRole("link", {name:"Explore Resources"})).toHaveAttribute("href","/explore");
+  await expect(page.getByRole("link", {name:"Explore Features"})).toHaveAttribute("href","#features");
   await expect(page.locator("a button, button a, #features a")).toHaveCount(0);
   await expect(page.locator("#features").getByText("Illustrative product previews · Includes planned capabilities.")).toBeVisible();
   await expect(page.locator("#journey li h3")).toHaveText(["Start your journey", "Learn & practice", "Assess & improve", "Become placement-ready"]);
   await page.close();
+});
+
+test("hero draws the underline before the marker and links to Features", async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener("animationstart", event => {
+      const path = event.target;
+      if (path instanceof SVGPathElement && path.closest("#hero .rough-annotation")) {
+        path.setAttribute("data-start", String(event.timeStamp));
+      }
+    });
+  });
+  await page.goto("/");
+  const underline = page.locator("#hero h1 .rough-annotation path").first();
+  const marker = page.locator("#hero p .rough-annotation path").first();
+  await expect(underline).toHaveCSS("stroke", "rgb(255, 152, 0)");
+  await expect(marker).toHaveCSS("stroke", "rgb(135, 206, 250)");
+  await expect(marker).toHaveAttribute("data-start", /./);
+  const started = await underline.getAttribute("data-start");
+  expect(Number(started)).toBeGreaterThan(0);
+  expect(Number(await marker.getAttribute("data-start"))).toBeGreaterThan(Number(started));
+  await page.getByRole("link", {name:"Explore Features"}).press("Enter");
+  await expect(page).toHaveURL(/#features$/);
+  await expect(page.locator("#features h2")).toBeInViewport();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(underline).toBeAttached();
+  await expect(underline).toHaveAttribute("data-start", started!);
 });
 
 test("failed illustration retains explanation and space", async ({ page }) => {
@@ -71,6 +101,14 @@ for (const theme of ["dark","light"]) {
       }
       await expect(page.locator("#companies button")).toBeHidden();
       await expect(page.locator("#companies .animate-marquee")).toHaveCount(0);
+      const marks = page.locator("#hero .rough-annotation[aria-hidden=true]");
+      await expect(marks).toHaveCount(2);
+      expect(await marks.evaluateAll(nodes => nodes.every(svg =>
+        !svg.getAnimations({subtree:true}).length && Array.from(svg.querySelectorAll("path")).every(path => {
+          const box = path.getBoundingClientRect();
+          return box.left >= 0 && box.right <= innerWidth;
+        })
+      ))).toBe(true);
       await expect(page.locator("#hero pattern")).toHaveCount(1);
       await expect(page.getByRole("button", {name: /connection animation/})).toBeHidden();
       const connections = page.locator("#hero [data-connections] path");
@@ -325,6 +363,8 @@ for (const theme of ["dark","light"]) {
     const choices = page.getByRole("group",{name:"Workspace previews"}).getByRole("button");
     await expect(choices).toHaveCount(10);
     const preview = page.locator("#feature-preview");
+    // Wait for the server-rendered entrance offset to clear before measuring overflow.
+    await expect(preview.locator(":scope > div:last-child")).toHaveCSS("transform", "none");
     for (const width of [320,390,768,1440]) {
       await page.setViewportSize({width,height:900});
       const height = (await preview.boundingBox())!.height;

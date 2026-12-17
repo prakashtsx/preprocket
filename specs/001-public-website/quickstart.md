@@ -60,7 +60,7 @@ Save logs, browser traces for failures and screenshots. Missing tooling means bl
 1. Open / signed out. Verify the exact slogan, both actions, nine sections, nine company
    examples and disclaimer, ten local demos, four stages, eight FAQs, four contributor profiles and labeled fictional
    preview. Verify Home-only background boundaries and no unavailable controls.
-2. Follow Explore Resources, then open a sample. Read both approved samples without
+2. Follow Explore in the navigation, then open a sample. Read both approved samples without
    signup, return to the list and check attributions. Use isolated test fixtures for
    pending, empty, failed, retry, removed and unpublished records. Check that successful
    recovery clears stale messages and undisclosed content never enters public output.

@@ -1,5 +1,6 @@
 import { StudyScene } from "./study-scene";
-import Link from "next/link";
+import { brush } from "./brush";
+import { BlurFade } from "@/components/magicui/blur-fade";
 import { Compass } from "lucide-react";
 import { DotPattern } from "@/components/magicui/dot-pattern";
 import { Highlighter } from "@/components/magicui/highlighter";
@@ -11,26 +12,43 @@ export function Hero() {
     <section id="hero" className="relative isolate overflow-hidden text-center">
       <DotPattern className="-z-10 opacity-25 [mask-image:radial-gradient(ellipse_at_50%_38%,#0002_15%,#0009_57%,transparent_75%)]" />
       <div className="container-page pt-12 pb-16 md:pt-16 md:pb-24">
-        <p className="mb-6 inline-flex items-center gap-3 font-mono text-[0.67rem] font-medium tracking-[.18em] text-muted-foreground uppercase">
-          <span className="h-px w-7 bg-current opacity-50" />
-          Placement preparation · Preview
-          <span className="h-px w-7 bg-current opacity-50" />
-        </p>
-        <h1 className="text-display font-semibold">
-          Launch your career{" "}<br />
-          <span className="text-muted-foreground">with </span>
-          <Highlighter action="underline" color="var(--muted-foreground)" strokeWidth={2} padding={1}>PrepRocket</Highlighter>.
-        </h1>
-        <p className="mx-auto mt-7 max-w-3xl text-base/7 text-balance text-muted-foreground md:text-lg/8">
-          Your all-in-one placement preparation platform. Master DSA, strengthen computer science fundamentals, practice aptitude and reasoning, prepare for company assessments, and track your progress.
-        </p>
-        <p className="mt-3 text-sm text-muted-foreground">Available now: public website preview. Practice, assessments and tracking are planned.</p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <StartLink label="Start Preparing" />
-          <Button asChild variant="outline" className="h-12 rounded-full border-border bg-card px-6 dark:border-border dark:bg-card">
-            <Link href="/explore" prefetch={false}><Compass aria-hidden="true" />Explore Resources</Link>
-          </Button>
-        </div>
+        <BlurFade>
+          <p className={`${brush.className} mb-4 text-[clamp(1.625rem,4vw,2.125rem)] leading-tight text-foreground/75`}>
+            Your future starts here.
+          </p>
+        </BlurFade>
+        <BlurFade delay={0.1}>
+          <h1 className="text-display font-bold">
+            Launch your career.{" "}<br />
+            <span className="text-foreground/70">Rise with </span>
+            <Highlighter action="underline" color="#FF9800" isView delay={350} animationDuration={420} strokeWidth={3}>
+              PrepRocket.
+            </Highlighter>
+          </h1>
+        </BlurFade>
+        <BlurFade delay={0.7}>
+          <p className="mx-auto mt-8 text-base leading-relaxed text-balance text-muted-foreground md:text-xl">
+            From your first line of code to your{" "}
+            <span className="relative isolate inline-block whitespace-nowrap text-foreground dark:[&_svg]:opacity-35">
+              <Highlighter action="highlight" color="#87CEFA" isView delay={980} animationDuration={360}>
+                first offer letter
+              </Highlighter>.
+            </span>{" "}
+            <br className="hidden sm:block" />
+            One platform for your entire placement journey.
+          </p>
+        </BlurFade>
+        <BlurFade delay={1.25}>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <StartLink label="Start Preparing" />
+            <Button asChild variant="outline" className="h-12 rounded-full border-border bg-card px-6 dark:border-border dark:bg-card">
+              <a href="#features"><Compass aria-hidden="true" />Explore Features</a>
+            </Button>
+          </div>
+          <p className="mt-4 text-xs text-balance text-muted-foreground sm:text-sm">
+            Currently in preview · Learning features coming soon
+          </p>
+        </BlurFade>
         <StudyScene />
       </div>
     </section>

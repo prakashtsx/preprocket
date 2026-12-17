@@ -54,9 +54,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --text-display: clamp(2rem, 6vw, 5.5rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.045em;
+  --text-display: clamp(1.75rem, 8.3vw, 5.5rem);
+  --text-display--line-height: 1.09;
+  --text-display--letter-spacing: -0.055em;
 }
 
 @layer base {
@@ -74,8 +74,8 @@
   margin-inline: auto;
 }
 
-@media (max-width: 47.99rem) {
-  .text-display { font-size: clamp(1.875rem, 8.75vw, 3rem); }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#hero a[href="#features"]:focus) { scroll-behavior: smooth; }
 }
 
 @media (prefers-reduced-motion: reduce) {

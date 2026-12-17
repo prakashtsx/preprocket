@@ -182,7 +182,7 @@ Keep the existing server shell and theme provider. Use a Motion spring in
 `components/ui/expanding-nav.tsx` with pathname and section visibility tracking.
 Share account links between the floating bar and compact Sheet. Show Coming soon via a keyboard-accessible tooltip
 on desktop and a shared notice in the compact menu, with prefetch disabled. T043 still owns destination verification.
-Keep the hero copy server rendered. Layer local SVG artwork, the shared rocket,
+Keep the hero copy server rendered. Use Caveat Brush above the Geist heading, BlurFade for entrances and one-time Highlighter strokes with static reduced-motion equivalents. Layer local SVG artwork, the shared rocket,
 six illustrative cards and curved SVG connections with linear CSS dash motion, viewport pause in the hero.
 Use static connectors under reduced motion and reflow cards below narrow scenes.
 Do not change the dashboard preview, later sections or product availability.
