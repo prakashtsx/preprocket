@@ -20,6 +20,7 @@ interface HighlighterProps {
   action?: AnnotationAction
   color?: string
   strokeWidth?: number
+  delay?: number
   animationDuration?: number
   iterations?: number
   padding?: number
@@ -32,6 +33,7 @@ export function Highlighter({
   action = "highlight",
   color = "#ffd1dc",
   strokeWidth = 1.5,
+  delay = 0,
   animationDuration = 600,
   iterations = 2,
   padding = 2,
@@ -53,9 +55,12 @@ export function Highlighter({
     let annotation: RoughAnnotation | null = null
     let resizeObserver: ResizeObserver | null = null
 
-    if (shouldShow && element) {
+    if (!shouldShow || !element) return
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    const draw = () => {
       const annotationConfig = {
-        animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        animate: !reduced,
         type: action,
         color,
         strokeWidth,
@@ -68,7 +73,7 @@ export function Highlighter({
       const currentAnnotation = annotate(element, annotationConfig)
       annotation = currentAnnotation
       currentAnnotation.show()
-      const drawing = element.nextElementSibling
+      const drawing = action === "highlight" ? element.previousElementSibling : element.nextElementSibling
       if (drawing?.classList.contains("rough-annotation")) drawing.setAttribute("aria-hidden", "true")
       if (isView) currentAnnotation.animate = false
 
@@ -84,13 +89,18 @@ export function Highlighter({
       resizeObserver.observe(element)
     }
 
+    const timer = delay && !reduced ? window.setTimeout(draw, delay) : undefined
+    if (timer === undefined) draw()
+
     return () => {
+      window.clearTimeout(timer)
       annotation?.remove()
       if (resizeObserver) {
         resizeObserver.disconnect()
       }
     }
   }, [
+    delay,
     shouldShow,
     isView,
     action,
@@ -103,7 +113,7 @@ export function Highlighter({
   ])
 
   return (
-    <span ref={elementRef} className={action === "underline" ? "relative inline-block [&:not(:has(+svg))]:underline underline-offset-8 decoration-2 decoration-muted-foreground" : "relative inline-block"}>
+    <span ref={elementRef} className={action === "underline" && !delay ? "relative inline-block [&:not(:has(+svg))]:underline underline-offset-8 decoration-2 decoration-muted-foreground" : "relative inline-block"}>
       {children}
     </span>
   )

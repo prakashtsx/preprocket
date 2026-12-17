@@ -54,7 +54,7 @@ As a prospective learner, I want to judge a resource by reading a useful sample 
 
 **Acceptance Scenarios**
 
-1. **Given** a signed-out visitor, **when** I choose Explore or Explore Resources,
+1. **Given** a signed-out visitor, **when** I choose Explore in the navigation,
    **then** I can select a labeled topic and read substantive content without signing in.
 2. **Given** a preview, **when** I return to the selection, **then** I can choose
    another sample without creating an account or saving personal progress.
@@ -160,8 +160,10 @@ their respective destinations are available.
   returning Home, a dedicated Home link, Features linking to /#features, Explore, About, a labeled theme switcher,
   Sign in and Get started. Compact navigation exposes equivalent destinations and announces
   its open state. Provide a keyboard shortcut link to skip repeated navigation.
-- **FR-010 — Hero.** Display “Launch your career with PrepRocket.” Emphasize PrepRocket.
-  Summarize placement preparation in plain language. Offer Start preparing and Explore Resources.
+- **FR-010 — Hero.** Show “Your future starts here.” above “Launch your career. Rise with PrepRocket.”
+  Underline “PrepRocket.” in orange, then mark “first offer letter” in sky blue in the description
+  “From your first line of code to your first offer letter. One platform for your entire placement journey.”
+  Offer Start Preparing and Explore Features (#features). Show “Currently in preview · Learning features coming soon”.
 - **FR-011 — Product preview.** Show a representative student dashboard in a browser frame
   with a persistent preview label and text description. Use illustrative content only.
   Avoid controls that appear to perform unavailable actions.
