@@ -28,3 +28,22 @@ test("anonymous dashboard requests go to local sign-in", async ({ page, baseURL 
   await expect(page).toHaveURL(url => url.origin === new URL(baseURL!).origin && url.pathname === "/sign-in");
   await expect(page.getByText("Your preparation journey starts here.")).toHaveCount(0);
 });
+
+for (const mode of ["sign-in", "sign-up"]) {
+  test(`${mode} callback remains public and recoverable when Clerk cannot load`, async ({ page, baseURL }) => {
+    await page.route("**/clerk.browser.js*", route => route.abort());
+    const dashboard = new URL("/dashboard", baseURL).href;
+    const query = new URLSearchParams({
+      sign_up_force_redirect_url: dashboard,
+      sign_in_force_redirect_url: dashboard,
+    });
+    const response = await page.goto(`/${mode}/sso-callback?${query}`, { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(200);
+    const panel = page.getByRole("main");
+    await expect(panel.getByRole("status")).toHaveText("Completing authentication…");
+    await expect(panel.getByRole("alert")).toContainText("longer than expected", { timeout: 20000 });
+    await expect(page).toHaveURL(url => url.pathname === `/${mode}/sso-callback`);
+    await panel.getByRole("button", { name: "Restart sign-in" }).click();
+    await expect(page).toHaveURL("/sign-in");
+  });
+}

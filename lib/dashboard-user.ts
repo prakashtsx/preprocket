@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 
 export async function dashboardUser() {
   const { userId, sessionId } = await auth();
-  if (!userId || !sessionId) redirect("/sign-in");
+  if (!userId || !sessionId) {
+    console.warn("Dashboard authentication", { origin: "dashboard", status: "missing-session" });
+    redirect("/sign-in");
+  }
 
   // A locally valid token can outlive a revoked session.
   const client = await clerkClient();

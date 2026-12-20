@@ -1,11 +1,16 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
+import { AuthPanel } from "@/app/(auth)/auth-panel";
 import { SessionView } from "@/app/(protected)/dashboard/session-view";
 import { AccountLinks } from "@/components/public/account-links";
 import { StartLink } from "@/components/public/start-link";
 
 const { useAuth } = vi.hoisted(() => ({ useAuth: vi.fn() }));
-vi.mock("@clerk/nextjs", () => ({ useAuth, UserButton: () => <button>Account</button> }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/sign-in" }));
+vi.mock("@clerk/nextjs", () => ({
+  useAuth, UserButton: () => <button>Account</button>,
+  SignIn: () => null, SignOutButton: ({ children }: { children: React.ReactNode }) => children,
+}));
 afterEach(cleanup);
 
 test("only the active owner sees the dashboard response", () => {
@@ -25,4 +30,18 @@ test("signed-in navbar and hero link to the protected dashboard", () => {
   render(<><AccountLinks /><StartLink /></>);
   expect(screen.getAllByRole("link").map(a => a.getAttribute("href"))).toEqual(["/dashboard", "/dashboard"]);
   expect(screen.getByRole("button", { name: "Account" })).toBeTruthy();
+});
+
+test("stalled signed-in users can sign out without an automatic redirect", () => {
+  vi.useFakeTimers();
+  try {
+    useAuth.mockReturnValue({ isLoaded: true, isSignedIn: true });
+    render(<AuthPanel mode="sign-in" />);
+    expect(screen.getByRole("status")).toBeTruthy();
+    act(() => vi.advanceTimersByTime(15000));
+    expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
+    expect(screen.queryByText("Restart sign-in")).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
 });
