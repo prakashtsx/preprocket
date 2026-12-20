@@ -14,7 +14,7 @@ test("ordered Home and immediate actions without JavaScript", async ({ browser }
   const start = page.locator("#hero").getByRole("link", {name: /Start preparing/i});
   await expect(start).toBeVisible();
   await expect(start).toHaveAttribute("href", "/sign-up");
-  await expect(start).toContainText("Coming soon");
+  await expect(start).not.toContainText("Coming soon");
   await expect(page.locator("#contributors h3")).toHaveText(["Kaish","Ravi Kishan","Vishnukant","Sonu"]);
   await expect(page.locator("#invitation")).toHaveCount(0);
   await expect(page.getByRole("link", {name:"Explore Features"})).toHaveAttribute("href","#features");
@@ -143,7 +143,7 @@ for (const theme of ["dark","light"]) {
   });
 }
 
-test("floating navigation follows Home and Features and labels future account access", async ({ page }) => {
+test("floating navigation follows Home and Features and links to account access", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("navigation", {name: "Main"});
   const home = main.getByRole("link", {name: "Home"});
@@ -167,12 +167,8 @@ test("floating navigation follows Home and Features and labels future account ac
     await expect(scope.getByRole("link", {name:"Get Started"})).toHaveAttribute("href","/sign-up");
     const signIn = scope.getByRole("link", {name: "Sign In"});
     await signIn.focus();
-    await expect(signIn).toHaveAccessibleDescription(/coming soon/i);
-    await expect(scope.getByRole("tooltip")).toBeVisible();
-    if (width === 1440) {
-      await page.keyboard.press("Escape");
-      await expect(scope.getByRole("tooltip")).toBeHidden();
-    }
+    await expect(signIn).toBeFocused();
+    await expect(scope).not.toContainText("coming soon", {ignoreCase:true});
     expect(await scope.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
   await page.keyboard.press("Escape");

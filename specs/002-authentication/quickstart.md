@@ -1,0 +1,28 @@
+# Local implementation and verification guide
+
+Future implementation only, after plan review, tasks and analysis. No live setup was performed during planning.
+
+## Setup sequence
+
+1. Verify `git status -sb`, Node and pnpm versions. Inspect dependencies, lockfile, routing, provider and proxy again. Confirm the development instance of `app_3Nan8woeokq4cF1NXZRo48cxNAW` with its owner. Stop on any mismatch. Check installed official Clerk plugin, skills, MCP endpoint and authentication status. Present one checklist of missing tools, initialization side effects, package additions and development settings for approval before changing anything.
+2. Prefer the official Clerk plugin `plugin_asdk_app_6ae4e34683b08191933207035aa0d3ac`. Reuse existing skills and `https://mcp.clerk.com/mcp`. Install only approved missing integrations. Reload if needed and verify authentication. Reconcile any proposed non-pnpm fallback with project policy before use.
+3. Check ignored paths with `git check-ignore .env.local` and tracked filenames with `git ls-files -- '.env*'`. Never read, print or replace existing environment files. Current .gitignore excludes .env*. In implementation allow only a reviewed placeholder-only .env.example with empty NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY. Keep the real secret server-only in ignored local storage. Do not expose it to browser variables, reports, screenshots or logs.
+4. Recheck CLI version and help before use. Use `pnpm dlx clerk@latest whoami` privately, then `pnpm dlx clerk@latest auth login` if required. The owner completes browser authentication. Verify workspace access. Never run init for a working integration. If already integrated but unlinked, verify `link --app` support and restore only missing development credentials using the official flow, without printing them.
+5. Only for a new integration with safe credential handling and approved changes, run `pnpm dlx clerk@latest init --app app_3Nan8woeokq4cF1NXZRo48cxNAW`. Confirm Next.js and pnpm detection. Decline scaffolding, accountless setup, automatic commits, app creation and overwrites. If automatic key handling cannot guarantee preservation, stop before initialization and have the owner provision the missing values securely. Do not let CLI defaults bypass approval.
+6. Compare generated tracked source changes, package.json and lockfile with [research](research.md). Add only missing reviewed packages with pnpm, using exact versions. Check reproducibility in a clean validation checkout using `pnpm install --frozen-lockfile --strict-peer-dependencies`. Do not install extra SDKs or change Next configuration to silence errors.
+7. Configure only the approved development instance. Enable Google and required email verification by code for registration and code sign-in. Disable email links, passwords, phone and additional providers. Confirm profile editing and no unwanted account creation or alternative methods. Use local /sign-in and /sign-up URLs, force both successes to /dashboard and return sign-out to /. Verify provider placement, protected routes and visible controls per [plan](plan.md).
+
+## Validation
+
+Use existing approved isolated development accounts. Obtain approval before any new test identity, including a first Google login that creates an account. Use [official testing utilities](https://clerk.com/docs/guides/development/testing/playwright/overview) only if needed. Keep tokens and browser state out of Git. Disable recording, screenshots and retained traces for sensitive live flows. Use synthetic fixtures for error paths and distinguish them from real authentication evidence.
+
+Run `pnpm dlx clerk@latest doctor` privately after setup. Review redacted diagnostics. Then run `pnpm check` (ESLint, strict type generation and TypeScript, Vitest, production build). Serve the successful local build with `pnpm start` and run `pnpm test:e2e` in a second terminal. The script already selects accounts.spec.ts and home.spec.ts. Confirm the new tests are discovered. Check ignore rules and staged paths, and use redacted secret detection before any commit.
+
+| Evidence | Acceptance |
+| --- | --- |
+| Vitest and component checks, FR-001–007 | Pending, signed-out, signed-in and expired controls, no stale identity, fixed destinations even under unsafe input, invalid or mismatched sessions denied. |
+| Playwright and assisted development checks, SC-001/005 | Home and both direct entry routes. Complete registration and return sign-in with Google and email code. Check cancellation, wrong and expired codes, resend, duplicates and retry. Verify both success destinations and signed-in revisits. |
+| Private checks, FR-006–010/015, SC-002 | Direct and prefetched dashboard requests, anonymous, owner, second account, revoked and expired sessions. Verify no private payload on denial, no cross-user reuse, profile and email change, refresh, sign-out, Back, second tab and failed sign-out. Simulate provider outage and check closed access. Measure session lookup latency. |
+| Home and usability, FR-011–014/016, SC-003/004 | Compare production build shell and transferred JS with main under like conditions. Check stable controls and Home links, phone and desktop, both themes, keyboard, focus, form announcements, contrast, reduced motion and long or missing profile fields. Verify no auth-induced shifts. |
+
+Report pass, fail or blocked per journey. A successful build or Doctor report alone cannot demonstrate access control. After local acceptance prepare a separate release checklist for the production instance, www.preprocket.app domain verification, Google OAuth, Vercel secrets, redirect URLs, security settings and smoke tests. Do not alter production or deploy.
