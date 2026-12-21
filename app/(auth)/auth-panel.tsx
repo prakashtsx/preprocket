@@ -1,5 +1,6 @@
 "use client";
 
+import { AuthLoading } from "@/components/auth-loading";
 import { AuthRecovery } from "./auth-recovery";
 import { SignIn, SignOutButton, SignUp, useAuth } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ const appearance = {
   },
 };
 
-function Progress({ completing = false, signedIn = false }: { completing?: boolean; signedIn?: boolean }) {
+function Progress({ signedIn = false }: { signedIn?: boolean }) {
   const [delayed, setDelayed] = useState(false);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ function Progress({ completing = false, signedIn = false }: { completing?: boole
     );
   }
 
-  return <p role="status">{completing ? "Completing authentication…" : "Loading…"}</p>;
+  return <AuthLoading />;
 }
 
 export function AuthPanel({ mode }: { mode: "sign-in" | "sign-up" }) {
@@ -51,7 +52,7 @@ export function AuthPanel({ mode }: { mode: "sign-in" | "sign-up" }) {
   // Clerk can finish mounting before it finishes processing the OAuth return.
   return (
     <>
-      {completing && <Progress completing signedIn={isSignedIn} />}
+      {completing && <Progress signedIn={isSignedIn} />}
       <Form appearance={appearance} fallback={completing ? undefined : <Progress />} />
     </>
   );

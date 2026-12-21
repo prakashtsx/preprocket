@@ -40,7 +40,8 @@ for (const mode of ["sign-in", "sign-up"]) {
     const response = await page.goto(`/${mode}/sso-callback?${query}`, { waitUntil: "domcontentloaded" });
     expect(response?.status()).toBe(200);
     const panel = page.getByRole("main");
-    await expect(panel.getByRole("status")).toHaveText("Completing authentication…");
+    await expect(panel.getByRole("status")).toContainText("Preparing your workspace");
+    await expect(panel.getByText("Your career journey is about to begin.")).toBeVisible();
     await expect(panel.getByRole("alert")).toContainText("longer than expected", { timeout: 20000 });
     await expect(page).toHaveURL(url => url.pathname === `/${mode}/sso-callback`);
     await panel.getByRole("button", { name: "Restart sign-in" }).click();
