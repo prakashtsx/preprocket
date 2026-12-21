@@ -31,10 +31,10 @@
 
 ## Notes
 
-Specification review only. The six outcomes remain to be demonstrated during delivery. Items marked incomplete require updates before clarification or planning.
+Specification review only. The nine outcomes remain to be demonstrated during delivery. Items marked incomplete require updates before clarification or planning.
 
 ### Planning handoff
 
-- Confirm the authentication baseline with the owner. The clean starting branch at efa6d5e excludes c99e034 on 002-authentication. Preserve Clerk protection and recovery. No merge is authorized.
+- Verified that c99e034 is an ancestor of 5706236 on 003-dashboard. Preserve Clerk protection and recovery. No merge is authorized.
 - Prefer shadcn/ui Sidebar, which is absent from the current inventory. Review compatibility and licensing before adoption. Reuse Sheet, Button, RocketMark, the theme toggle, Magic UI Ripple, Tailwind utilities and Lucide where appropriate. Avoid new dependencies unless justified.
 - Prepare reusable data interfaces for the listed entities. Defer Supabase integration and migrations. Retain existing server-side protection. Include regression tests, lint, strict types and a production build during implementation.

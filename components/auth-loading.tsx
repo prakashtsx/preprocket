@@ -3,7 +3,7 @@ import { RocketMark } from "@/components/public/brand";
 
 export function AuthLoading() {
   return (
-    <div role="status" data-auth-loading="" className="flex flex-col items-center text-center text-foreground">
+    <div role="status" data-auth-loading="" className="m-auto flex flex-col items-center text-center text-foreground">
       <div aria-hidden="true" className="relative mb-6 grid size-28 place-items-center">
         <Ripple mainCircleSize={112} mainCircleOpacity={0.16} numCircles={1} />
         <div className="grid size-20 place-items-center rounded-full border bg-card shadow-sm">

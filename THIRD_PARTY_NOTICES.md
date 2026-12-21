@@ -4753,3 +4753,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 [Clerk Next.js SDK](https://www.npmjs.com/package/@clerk/nextjs/v/7.15.1) 7.15.1
 and [Clerk UI](https://www.npmjs.com/package/@clerk/ui/v/1.47.6) 1.47.6 are
 MIT-licensed. Preserve their distributed copyright and license notices.
+
+## Feature 003 · Coding Portfolio
+
+The local LeetCode, CodeChef and GeeksforGeeks SVG marks come from [Simple Icons 14.15.0](https://github.com/simple-icons/simple-icons/tree/14.15.0/icons) for platform identification. The collection uses [CC0](https://github.com/simple-icons/simple-icons/blob/14.15.0/LICENSE.md). The catalog lists no separate licenses for these entries. [Third-party trademark and artwork reservations apply](https://github.com/simple-icons/simple-icons/blob/14.15.0/DISCLAIMER.md). No affiliation or platform badge artwork is implied.
+
+Plus Jakarta Sans © 2020 The Plus Jakarta Sans Project Authors, via next/font, [SIL OFL 1.1](public/platforms/plus-jakarta-sans-OFL.txt).
