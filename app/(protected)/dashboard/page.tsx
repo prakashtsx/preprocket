@@ -1,3 +1,4 @@
+import { AuthLoading } from "@/components/auth-loading";
 import { SessionView } from "./session-view";
 import { Suspense } from "react";
 import { dashboardUser } from "@/lib/dashboard-user";
@@ -36,10 +37,11 @@ async function Welcome() {
 
 export default function Dashboard() {
   return (
-    <div className="container-page">
+    <div className="container-page flex min-h-dvh flex-col">
       <header className="flex items-center justify-between py-6"><Brand /><ThemeToggle /></header>
-      <main className="py-16">
-        <Suspense fallback={<p role="status">Checking your session…</p>}>
+      {/* Balance the header while loading to center the status in the viewport. */}
+      <main className="flex-1 py-16 has-data-auth-loading:grid has-data-auth-loading:items-center has-data-auth-loading:pt-0 has-data-auth-loading:pb-(--header-height)">
+        <Suspense fallback={<AuthLoading />}>
           <Welcome />
         </Suspense>
       </main>

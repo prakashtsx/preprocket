@@ -45,3 +45,11 @@ test("stalled signed-in users can sign out without an automatic redirect", () =>
     vi.useRealTimers();
   }
 });
+
+test("the dashboard hides private content while Clerk resolves the session", () => {
+  useAuth.mockReturnValue({ isLoaded: false, userId: "owner" });
+  render(<SessionView owner="owner">Private welcome</SessionView>);
+  expect(screen.queryByText("Private welcome")).toBeNull();
+  expect(screen.getByRole("status").textContent).toContain("Preparing your workspace");
+  expect(screen.getByText("Your career journey is about to begin.")).toBeTruthy();
+});
