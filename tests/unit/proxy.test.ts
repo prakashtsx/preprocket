@@ -17,7 +17,7 @@ function mockAuth(status: "active" | "pending" | null) {
   })), { protect: vi.fn() });
 }
 
-test.each([null, "pending"] as const)("rejected dashboard document logs only safe fields (%s)", async status => {
+test.each([null, "pending"] as const)("rejected dashboard document preserves the redirect without logging (%s)", async status => {
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   const auth = mockAuth(status);
   const redirect = new Error("redirect");
@@ -26,10 +26,7 @@ test.each([null, "pending"] as const)("rejected dashboard document logs only saf
     headers: { "sec-fetch-dest": "document", cookie: "__session=example; __client_uat_demo=example" },
   });
   await expect(runProxy(auth, request)).rejects.toBe(redirect);
-  expect(warn.mock.calls).toEqual([["Dashboard authentication", {
-    origin: "proxy", status: status ?? "signed-out", sessionCookie: true,
-    suffixedSessionCookie: false, clientUatCookie: false, suffixedClientUatCookie: true,
-  }]]);
+  expect(warn).not.toHaveBeenCalled();
 });
 
 test.each([
