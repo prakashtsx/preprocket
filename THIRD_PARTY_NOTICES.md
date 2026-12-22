@@ -4753,3 +4753,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 [Clerk Next.js SDK](https://www.npmjs.com/package/@clerk/nextjs/v/7.15.1) 7.15.1
 and [Clerk UI](https://www.npmjs.com/package/@clerk/ui/v/1.47.6) 1.47.6 are
 MIT-licensed. Preserve their distributed copyright and license notices.
+
+## Feature 003 · Coding Portfolio
+
+The local LeetCode, CodeChef and GeeksforGeeks SVG marks come from [Simple Icons 14.15.0](https://github.com/simple-icons/simple-icons/tree/14.15.0/icons) for platform identification. The collection uses [CC0](https://github.com/simple-icons/simple-icons/blob/14.15.0/LICENSE.md). The catalog lists no separate licenses for these entries. [Third-party trademark and artwork reservations apply](https://github.com/simple-icons/simple-icons/blob/14.15.0/DISCLAIMER.md). No affiliation or platform badge artwork is implied.
+
+Plus Jakarta Sans © 2020 The Plus Jakarta Sans Project Authors, via next/font, [SIL OFL 1.1](public/platforms/plus-jakarta-sans-OFL.txt).
+
+## Feature 004 database tooling
+
+- @supabase/supabase-js 2.120.1, server data access. Copyright (c) 2020 Supabase.
+- Zod 4.6.7, trusted profile input validation. Copyright (c) 2025 Colin McDonnell.
+- Supabase CLI 3.7.0, local development only. Copyright (c) 2021 Supabase, Inc. and contributors.
+
+All three packages use the MIT License.
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

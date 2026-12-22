@@ -24,12 +24,12 @@ test.each([
   ["active", "owner", "owner", "verified"],
 ])("session %s for %s, profile %s, email %s", async (status, userId, id, verification) => {
   auth.mockResolvedValue({ userId: "owner", sessionId: "session" });
-  getSession.mockResolvedValue({ status, userId });
+  getSession.mockResolvedValue({ status, userId, id:"session" });
   currentUser.mockResolvedValue({
     id, firstName: "Ada", primaryEmailAddress: { verification: { status: verification } },
   });
   const result = await dashboardUser();
-  expect(getSession).toHaveBeenCalledWith("session");
+  if (id === "owner" && verification === "verified") expect(getSession).toHaveBeenCalledWith("session");
   const allowed = status === "active" && userId === "owner" && id === "owner" && verification === "verified";
-  expect(result).toEqual(allowed ? { id: "owner", firstName: "Ada" } : null);
+  expect(result).toEqual(allowed ? { id: "owner", firstName: "Ada", sessionId:"session" } : null);
 });

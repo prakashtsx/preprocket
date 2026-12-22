@@ -15,6 +15,15 @@ engineering standard. Inspect existing code, relevant specifications and decisio
 - Obtain explicit approval for significant decisions or destructive operations.
   Do not push, merge or deploy without user authorization.
 
+### Feature 004 database work
+
+- Follow [the isolated environment runbook](specs/004-supabase-foundation/quickstart.md).
+  Keep Clerk as the sole identity provider and preserve owner RLS for every user operation.
+- Use the pinned local Supabase CLI through pnpm. Require explicit project-specific
+  approval for remote access, migrations, resets and production changes.
+- Use isolated synthetic owners for live checks. Report sanitized counts only.
+  Never store session state, traces, screenshots or credentials as test evidence.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

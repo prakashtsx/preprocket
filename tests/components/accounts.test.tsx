@@ -53,3 +53,9 @@ test("the dashboard hides private content while Clerk resolves the session", () 
   expect(screen.getByRole("status").textContent).toContain("Preparing your workspace");
   expect(screen.getByText("Your career journey is about to begin.")).toBeTruthy();
 });
+
+test("a new session for the same account cannot reuse the old private response",()=>{
+  useAuth.mockReturnValue({isLoaded:true,userId:"owner",sessionId:"second"});
+  render(<SessionView owner="owner" session="first">Old draft</SessionView>);
+  expect(screen.queryByText("Old draft")).toBeNull();
+});

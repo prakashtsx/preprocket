@@ -1,0 +1,31 @@
+import {test,expect} from "@playwright/test";
+import {signInSynthetic} from "./hosted-owner";
+
+test("private editor validates, cancels and persists a placement goal",async({page})=>{
+  await signInSynthetic(page,"A");
+  await page.goto("/dashboard/portfolio");
+  const edit=page.getByRole("button",{name:"Edit profile"});
+  await edit.click();
+  const goal=page.getByLabel("Placement goal",{exact:true});
+  const original=await goal.inputValue();
+  await page.getByLabel("Username",{exact:true}).fill("1");
+  await page.getByRole("button",{name:"Save",exact:true}).click();
+  await expect(page.getByLabel("Username",{exact:true})).toBeFocused();
+  await page.getByRole("button",{name:"Cancel",exact:true}).click();
+  await edit.click();
+  const marker="Placement practice "+Date.now();
+  await goal.fill(marker);
+  await page.getByRole("button",{name:"Save",exact:true}).click();
+  await expect(page.getByText("Profile saved.")).toBeVisible();
+  await page.goto("/dashboard");
+  await expect(page.getByText(marker,{exact:true})).toBeVisible();
+  await page.goto("/dashboard/portfolio");
+  await edit.click();
+  const reopenedGoal=page.getByRole("textbox",{name:"Placement goal",exact:true});
+  await expect(reopenedGoal).toHaveValue(marker);
+  await reopenedGoal.fill(original);
+  await page.getByRole("button",{name:"Save",exact:true}).click();
+  await expect(page.getByText("Profile saved.")).toBeVisible();
+  await page.goto("/dashboard/portfolio/card");
+  await expect(page.getByRole("button",{name:"Download PNG"})).toBeVisible();
+});

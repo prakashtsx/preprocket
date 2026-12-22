@@ -51,10 +51,10 @@ test("hero draws the underline before the marker and links to Features", async (
 });
 
 test("failed illustration retains explanation and space", async ({ page }) => {
-  await page.route("**/dashboard-preview.svg", route => route.abort());
+  await page.route("**/*portfolio-preview.webp*", route => route.abort());
   await page.goto("/");
-  await expect(page.locator("#preview")).toContainText("Illustrative dashboard preview");
-  await expect(page.locator("#preview")).toContainText("study plan");
+  await expect(page.locator("#preview")).toContainText("Coding portfolio · Demo data");
+  await expect(page.locator("#preview")).toContainText("Fictional profile");
   await expect(page.locator("#preview img")).toBeVisible();
   await expect.poll(() => page.locator("#preview img").evaluate(img =>
     img instanceof HTMLImageElement && img.complete && !img.naturalWidth)).toBe(true);
