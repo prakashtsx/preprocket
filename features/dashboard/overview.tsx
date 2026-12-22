@@ -11,12 +11,13 @@ type OverviewProps = {
   owner: string;
   name?: string | null;
   goal?: string;
+  unavailable?: boolean;
   companies?: readonly string[];
   lesson?: Step;
   task?: Step;
 };
 
-export function Overview({owner, name, goal, companies, lesson, task}: OverviewProps) {
+export function Overview({owner, name, goal, companies, unavailable, lesson, task}: OverviewProps) {
   const resume = lesson?.destination && !lesson.completed;
   const targets = companies?.join(", ");
   return (
@@ -28,7 +29,7 @@ export function Overview({owner, name, goal, companies, lesson, task}: OverviewP
         <p className="mt-2 flex items-start gap-2 text-sm leading-5 text-muted-foreground">
           <Target aria-hidden className="mt-0.5 size-4 shrink-0" />
           <span className="wrap-anywhere">
-            {goal || targets
+            {unavailable ? "Placement preferences unavailable" : goal || targets
               ? `${goal || "Placement goal not set"} · ${targets || "No target companies yet"}`
               : "No placement goal or target companies yet"}
           </span>

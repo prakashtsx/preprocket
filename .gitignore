@@ -54,3 +54,14 @@ next-env.d.ts
 /playwright-report/
 /test-results/
 /blob-report/
+
+# Supabase CLI state, database backups and private test sessions
+/supabase/.temp/
+/supabase/.branches/
+/supabase/.cache/
+*.dump
+*.backup
+*.sql.gz
+/backups/
+/playwright/.auth/
+/tests/.auth/

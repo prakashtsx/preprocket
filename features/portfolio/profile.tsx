@@ -10,7 +10,7 @@ export function SafeLink({href,label}:{href?:string;label:string}){
   if(!href || !URL.canParse(href) || new URL(href).protocol!=="https:") return null;
   return <a className="underline underline-offset-4 hover:text-teal-600" rel="noreferrer" href={href}>{label}</a>;
 }
-export function Profile({data}:{data:PortfolioData}){
+export function Profile({data,editor}:{data:PortfolioData;editor?:React.ReactNode}){
   const p=data.profile;
   const links=connections(data);
   return <div className="grid min-w-0 content-start gap-4 @min-[570px]/portfolio:@max-[840px]/portfolio:grid-cols-2">
@@ -29,6 +29,10 @@ export function Profile({data}:{data:PortfolioData}){
         <Link href="/dashboard/portfolio/card" className="flex min-h-11 items-center justify-center gap-1 rounded-lg bg-teal-800 px-2 py-2 text-center text-[13px] font-semibold text-white motion-safe:transition-colors hover:bg-teal-900 dark:bg-teal-300 dark:text-teal-950 dark:hover:bg-teal-200">
           Get your PrepRocket Card <ArrowUpRight size={16} aria-hidden/>
         </Link>
+        {editor}
+        {p.skills && p.skills.length > 0 && <p>{p.skills.join(" · ")}</p>}
+        {p.companies && p.companies.length > 0 && <p>Target companies · {p.companies.join(", ")}</p>}
+        {p.timeZone && <p>Time zone · {p.timeZone}</p>}
         {p.bio && <p>{p.bio}</p>}
         <div className="space-y-2 empty:hidden text-muted-foreground [&>p]:flex [&>p]:gap-2 [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0">
           {p.location && <p><MapPin/>{p.location}</p>}

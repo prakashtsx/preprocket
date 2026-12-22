@@ -11,10 +11,22 @@ component requires it.
 ## Local authentication
 
 Use the linked Clerk development application with Google and email verification codes.
-Provision the two variables listed in `.env.example` in ignored local configuration.
+Provision the two Clerk keys listed in `.env.example` in ignored local configuration.
 Never commit real credentials. Start with `pnpm dev` and open `/sign-in` or `/sign-up`.
 The private welcome page at `/dashboard` requires a verified session.
 See the [validation guide](specs/002-authentication/quickstart.md) for test scope.
+
+## Private profile development
+
+Run Next.js locally against **preprocket-dev** only. Use the pinned CLI through pnpm.
+Follow the [hosted setup and validation guide](specs/004-supabase-foundation/quickstart.md)
+for the native Clerk integration, CLI login, project verification and migration review.
+Never reset the hosted database or link production.
+
+Run `pnpm exec vitest run` for offline checks. The separate `pnpm test:integration`
+and `pnpm test:profile` commands require approved isolated accounts and an explicit
+target. Record executed counts and blocked checks separately. No live test result
+can be inferred from the offline suite.
 
 ## Local development
 

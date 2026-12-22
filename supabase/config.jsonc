@@ -1,0 +1,28 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "preprocket",
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["api"],
+    "extra_search_path": ["extensions"],
+    "auto_expose_new_tables": false
+  },
+  "db": {
+    // CLI defaults only. Check the hosted major during inventory. Never push this file.
+    "major_version": 17,
+    "seed": { "enabled": false }
+  },
+  "auth": {
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    "third_party": {
+      // Pair Clerk through the hosted project dashboard.
+      "clerk": { "enabled": false }
+    }
+  },
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "analytics": { "enabled": false },
+  "edge_runtime": { "enabled": false }
+}
