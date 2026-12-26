@@ -32,7 +32,7 @@ export function Identity({owner}:{owner:string}) {
 }
 
 export function Shell({owner, compact:initial, children, active="Dashboard", headingFont=""}:{
-  owner:string; compact:boolean; children:ReactNode; active?:"Dashboard" | "Portfolio"; headingFont?:string;
+  owner:string; compact:boolean; children:ReactNode; active?:"Dashboard" | "Portfolio" | "DSA Sheet"; headingFont?:string;
 }) {
   const [compact,setCompact]=useState(initial);
   const [failure,setFailure]=useState(false);

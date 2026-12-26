@@ -2,6 +2,8 @@
 
 Read the [project constitution](.specify/memory/constitution.md) as the authoritative
 engineering standard. Inspect existing code, relevant specifications and decisions first.
+When resuming work or asked where we left off, read the newest entry in
+[HANDOFF.md](HANDOFF.md) and check it against the current branch and working tree.
 
 - For major work, specify and clarify outcomes, obtain approval, plan, break down tasks
   and run Spec Kit analysis before coding. Resolve conflicts with the human developer.

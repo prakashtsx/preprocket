@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 // Exercise the real shell with the site's compiled CSS, without a test route,
 // authentication bypass or saved credentials in the application.
 let bundle: string;
+let fixtureStyles: string;
 test.beforeAll(async () => {
   const { build } = await import("vite");
   const output = await build({
@@ -15,9 +16,10 @@ test.beforeAll(async () => {
       name: "isolated-dashboard",
       enforce: "pre",
       resolveId(id) {
-        if (id === "@clerk/nextjs" || id === "next/link") return "virtual:" + id;
+        if (id === "@clerk/nextjs" || id === "next/link" || id === "next/image") return "virtual:" + id;
       },
       load(id) {
+        if (id === "virtual:next/image") return 'export default "img"';
         if (id === "virtual:next/link") return 'export default "a"';
         if (id === "virtual:@clerk/nextjs") return `
           export const useUser = () => ({user:{id:"test",fullName:"Test Student",hasImage:location.hash.includes("avatar"),imageUrl:"https://images.invalid/avatar.svg"}});
@@ -32,6 +34,9 @@ test.beforeAll(async () => {
   });
   if (!Array.isArray(output)) throw new Error("Expected a browser bundle");
   bundle = output[0].output[0].code;
+  fixtureStyles = output[0].output.flatMap(file=>
+    file.type==="asset" && file.fileName.endsWith(".css") ? [String(file.source)] : []
+  ).join("\n");
 });
 
 async function mount(page: Page, width: number, height: number, theme: string, hash="") {
@@ -50,6 +55,7 @@ async function mount(page: Page, width: number, height: number, theme: string, h
     const font=(await readFile(process.env.REVIEW_FONT)).toString("base64");
     await page.addStyleTag({content:`@font-face{font-family:Jakarta;font-weight:200 800;src:url(data:font/woff2;base64,${font})}#fixture{--workspace-heading:Jakarta}`});
   }
+  if (fixtureStyles) await page.addStyleTag({content:fixtureStyles});
   await page.addScriptTag({content: bundle});
   await page.locator("#workspace").waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -183,7 +189,8 @@ test("hovering expanded entries cannot leave a stack of tooltips after collapse"
   await nav.getByRole("link", {name:"Dashboard"}).hover();
   // Cross the initial tooltip delay before sweeping across more rows.
   await page.waitForTimeout(250);
-  for (const name of ["DSA Sheet","Aptitude","Core CS","SQL","Mock Tests"]) {
+  await nav.getByRole("link",{name:"DSA Sheet"}).hover();
+  for (const name of ["Aptitude","Core CS","SQL","Mock Tests"]) {
     await nav.getByRole("button", {name:new RegExp(name)}).hover();
   }
   await collapse.click();
@@ -300,4 +307,87 @@ test("dashboard platform marks load and the mission respects reduced motion",asy
   })));
   await page.getByRole("link",{name:"Review subjects"}).click();
   await expect(page.locator("#subjects")).toBeInViewport();
+});
+
+for (const [width,theme] of [[320,"light"],[1440,"dark"]] as const) {
+  test("DSA sheets, progress and private notes "+theme,async({page})=>{
+    await mount(page,width,900,theme,"#dsa/topic/arrays");
+    const main=page.locator("#workspace");
+    expect((await geometry(page)).overflow).toBe(false);
+    const complete=main.getByRole("checkbox",{name:"Complete Merge 2 Sorted Arrays",exact:true});
+    await complete.check();
+    await expect(main.getByRole("progressbar")).toHaveAttribute("aria-valuenow","4");
+
+    await expect(complete).toBeChecked();
+    await main.getByLabel("Company",{exact:true}).selectOption("Brocade");
+    await expect(main.getByRole("checkbox")).toHaveCount(1);
+    const companies = main.getByRole("button",{name:"View all companies for Merge 2 Sorted Arrays"});
+    await companies.click();
+    const popover = page.getByRole("dialog",{name:"Associated Companies"});
+    await expect(popover.getByText("Goldman Sachs")).toBeInViewport();
+    await expect(popover.locator("img")).toHaveCount(3);
+    await popover.locator("img").evaluateAll(images => Promise.all(images.map(img => (img as HTMLImageElement).decode())));
+    await expect(popover).toBeInViewport({ratio: 1});
+    await page.keyboard.press("Escape");
+    await expect(companies).toBeFocused();
+    await companies.click();
+    await expect(popover).toBeVisible();
+    await main.getByLabel("Search questions").click();
+    await expect(popover).toBeHidden();
+    await main.getByLabel("Search questions").fill("merge 2");
+    await main.getByLabel("Difficulty",{exact:true}).selectOption("Hard");
+    await expect(main.getByText(/No questions match/)).toBeVisible();
+    await main.getByRole("button",{name:"Clear filters"}).click();
+    await main.getByRole("button",{name:"Bookmark Merge 2 Sorted Arrays",exact:true}).click();
+    await main.getByLabel("Progress filter").selectOption("Bookmarked");
+    await expect(main.getByRole("checkbox")).toHaveCount(1);
+    await main.getByRole("button",{name:"Notes for Merge 2 Sorted Arrays"}).click();
+    await page.getByLabel("Personal notes").fill("Start from the last element");
+    await page.getByRole("button",{name:"Save note"}).click();
+    await main.getByRole("button",{name:"Notes for Merge 2 Sorted Arrays"}).click();
+    await expect(page.getByLabel("Personal notes")).toHaveValue("Start from the last element");
+    await page.keyboard.press("Escape");
+    await main.getByRole("button",{name:"Revise Merge 2 Sorted Arrays"}).click();
+    await main.getByRole("button",{name:"Mark reviewed"}).click();
+    await expect(main.getByText(/Reviewed 1×/)).toBeVisible();
+    expect((await geometry(page)).overflow).toBe(false);
+  });
+}
+
+for (const [width,theme] of [[320,"dark"],[1440,"light"],[1280,"dark"]] as const) {
+  test("DSA entry cards "+width+" "+theme,async({page})=>{
+    await page.emulateMedia({reducedMotion:width===320?"reduce":"no-preference"});
+    await mount(page,width,900,theme,"#dsa");
+    const main=page.locator("#workspace");
+    await expect(main.getByRole("checkbox")).toHaveCount(0);
+    const cards=main.getByRole("link");
+    await expect(cards).toHaveCount(3);
+    for (const path of ["topic","pattern","company"]) {
+      await expect(main.locator('a[data-path="'+path+'"]')).toHaveAttribute("href","/dashboard/dsa/"+path);
+    }
+    await expect(main.locator("img")).toHaveCount(4);
+    await main.locator("img").evaluateAll(images=>Promise.all(images.map(img=>(img as HTMLImageElement).decode())));
+    const [a,b,c]=await cards.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+    if (width>=768) {
+      expect(a.top).toBe(b.top);
+      expect(c.top).toBeGreaterThan(a.bottom);
+      expect(Math.abs(c.x+c.width/2-(a.x+b.right)/2)).toBeLessThan(2);
+    } else expect(a.bottom<b.top && b.bottom<c.top).toBe(true);
+    expect((await geometry(page)).overflow).toBe(false);
+  });
+}
+
+test("DSA topic selection, activity and upcoming paths",async({page})=>{
+  await mount(page,768,900,"dark","#dsa/topic");
+  const main=page.locator("#workspace");
+  await expect(main.getByRole("link",{name:/Arrays/})).toHaveAttribute("href","/dashboard/dsa/topic/arrays");
+  await expect(main.getByRole("navigation",{name:"Select a topic"}).getByRole("link")).toHaveCount(14);
+  await expect(main.getByText("Today · 0 completed")).toBeVisible();
+  await expect(main.getByRole("checkbox")).toHaveCount(0);
+  for (const path of ["pattern","company"]) {
+    await page.goto("about:blank");
+    await mount(page,768,900,"dark","#dsa/"+path);
+    await expect(main.getByText("Coming soon")).toBeVisible();
+    await expect(main.getByRole("checkbox")).toHaveCount(0);
+  }
 });

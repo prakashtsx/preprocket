@@ -54,6 +54,17 @@ to the local clsx and tailwind-merge helper. Never install a package named cn.
 | [accordion](https://ui.shadcn.com/r/styles/new-york-v4/accordion.json) | `93254d43d27259998b10c7bb5261f85bdc44509d46309a5c10a1e5d126a8d279` | cn, lucide-react, radix-ui, react | Check height keyframes and focus states under Tailwind 4. |
 | [sheet](https://ui.shadcn.com/r/styles/new-york-v4/sheet.json) | `bdf118300491675f05a9181af491217ba690929338aefd108437c2b07d25432f` | cn, lucide-react, radix-ui, react | Check transition utilities, keyboard dismissal and focus return. |
 
+## Feature 005 · DSA company marks and popover
+
+[Logo credits](public/logos/companies/credits.txt) list the individual sources,
+copyright designations and adaptations. The six matching landing-page files are
+reused unchanged. Review trademark permissions before publication.
+
+The [shadcn/ui Popover](https://ui.shadcn.com/r/styles/new-york-v4/popover.json)
+uses the existing MIT notice below. The local component keeps the root, trigger
+and portaled content, uses the installed Radix subpath and respects reduced motion.
+Registry SHA-256 `78793171b536e0c335ad51b1313619e533566b514d3503ef60c94dc9d3ccfbef`.
+
 ## Package candidates
 
 Registry archive SHA-1 values below are published revision identifiers, checked against the fetched archives. Use pnpm lockfile integrity checks at acquisition. A question mark marks an optional peer. A dash means no declared range.

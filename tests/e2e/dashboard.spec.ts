@@ -18,3 +18,9 @@ test("anonymous card requests redirect without showing download",async ({page})=
   await expect(page).toHaveURL(/\/sign-in/);
   await expect(page.getByText("#PrepRocketCard")).toHaveCount(0);
 });
+
+test("anonymous DSA requests redirect without rendering notes",async ({page})=>{
+  await page.goto("/dashboard/dsa");
+  await expect(page).toHaveURL(/\/sign-in/);
+  await expect(page.getByRole("heading",{name:"DSA Sheets"})).toHaveCount(0);
+});

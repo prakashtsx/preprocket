@@ -8,9 +8,9 @@ import type { Database } from "./database.types";
 
 // Generated RPC types omit PostgreSQL argument nullability. Only optional
 // mirror and editable fields can explicitly clear a value.
-type Functions = Database["api"]["Functions"];
+type Functions = Pick<Database["api"]["Functions"], "read_my_profile" | "ensure_my_profile" | "update_my_profile">;
 type ProfileApi = {api: Omit<Database["api"], "Functions"> & {
-  Functions: { [K in keyof Functions]: {
+  Functions: Pick<Database["api"]["Functions"], "my_dsa"> & { [K in keyof Functions]: {
     Args: { [P in keyof Functions[K]["Args"]]: Functions[K]["Args"][P] |
       (P extends "p_revision" | "p_identity_updated_at" | "p_skills" | "p_target_companies" | "p_time_zone" ? never : null) };
     Returns: Functions[K]["Returns"];
@@ -30,35 +30,26 @@ function avatar(value:string) {
     ? url.href : null;
 }
 
-export async function runProfile(bound:Binding, operation:Operation):Promise<Result> {
+// A fresh, single-use client for a verified session and one fixed RPC.
+export async function authorizedClient(bound:Binding, rpc:keyof ProfileApi["api"]["Functions"]) {
   const config = profileEnv();
-  if (!config || process.env.PREPROCKET_PROFILE_ENABLED !== "true") return {status:"unavailable"};
+  if (!config || process.env.PREPROCKET_PROFILE_ENABLED !== "true") return {status:"unavailable" as const};
   let authorized = false;
   try {
     const request = await auth();
     if (!bound.userId || !bound.sessionId || request.userId !== bound.userId ||
-        request.sessionId !== bound.sessionId) return {status:"denied"};
+        request.sessionId !== bound.sessionId) return {status:"denied" as const};
     const token = await request.getToken();
-    if (!token) return {status:"denied"};
+    if (!token) return {status:"denied" as const};
     // Consistency check only. Clerk verifies the request and Supabase verifies the JWT.
     const claims = JSON.parse(Buffer.from(token.split(".")[1],"base64url").toString());
     if (claims.iss !== config.issuer || claims.sub !== bound.userId || claims.sid !== bound.sessionId ||
-        !Number.isFinite(claims.exp)) return {status:"denied"};
+        !Number.isFinite(claims.exp)) return {status:"denied" as const};
     const user = await verifiedUser(bound);
-    if (!user || claims.exp * 1000 <= Date.now()) return {status:"denied"};
-    if (claims.role === undefined) return {status:"unavailable"};
-    if (claims.role !== "authenticated") return {status:"denied"};
+    if (!user || claims.exp * 1000 <= Date.now()) return {status:"denied" as const};
+    if (claims.role === undefined) return {status:"unavailable" as const};
+    if (claims.role !== "authenticated") return {status:"denied" as const};
     authorized = true;
-    const mirror = {
-      p_display_name: user.fullName?.trim() || null,
-      p_avatar_url: user.hasImage ? avatar(user.imageUrl) : null,
-      p_identity_updated_at: new Date(user.updatedAt).toISOString(),
-    };
-    const rpc = names[operation.kind];
-    const fields = operation.kind === "update" ? editable.safeParse(operation.fields) : null;
-    if (operation.kind === "update" && (!fields?.success || !Number.isSafeInteger(operation.revision) ||
-        operation.revision < 1)) return {status:"invalid"};
-
     let dispatched = false;
     const db = createClient<ProfileApi,"api">(config.origin,config.key,{
       db:{schema:"api",retry:false},
@@ -81,6 +72,26 @@ export async function runProfile(bound:Binding, operation:Operation):Promise<Res
         });
       }},
     });
+    return {status:"ok" as const, db, user};
+  } catch {
+    return {status: authorized ? "unavailable" as const : "denied" as const};
+  }
+}
+
+export async function runProfile(bound:Binding, operation:Operation):Promise<Result> {
+  const access = await authorizedClient(bound,names[operation.kind]);
+  if (access.status !== "ok") return access;
+  const {db,user} = access;
+  try {
+    const mirror = {
+      p_display_name: user.fullName?.trim() || null,
+      p_avatar_url: user.hasImage ? avatar(user.imageUrl) : null,
+      p_identity_updated_at: new Date(user.updatedAt).toISOString(),
+    };
+    const fields = operation.kind === "update" ? editable.safeParse(operation.fields) : null;
+    if (operation.kind === "update" && (!fields?.success || !Number.isSafeInteger(operation.revision) ||
+        operation.revision < 1)) return {status:"invalid"};
+
     const {data,error} = operation.kind === "update" && fields?.success
       ? await db.rpc("update_my_profile", {
           p_revision:operation.revision, p_username:fields.data.username,
@@ -105,6 +116,6 @@ export async function runProfile(bound:Binding, operation:Operation):Promise<Res
     const refresh = version < user.updatedAt || (version === user.updatedAt && mismatch);
     return {status:"ok",profile,refresh};
   } catch {
-    return {status: authorized ? "unavailable" : "denied"};
+    return {status: "unavailable"};
   }
 }

@@ -87,3 +87,23 @@ test("the update RPC passes only normalized fields including explicit clearing",
   expect(JSON.parse(init.body)).toEqual({p_revision:1,...Object.fromEntries(
     Object.entries(blank).map(([key,value])=>["p_"+key,value]))});
 });
+
+test("DSA checks the question bank, active session and response before displaying private data", async ()=>{
+  const {practice} = await import("@/features/dsa/server");
+  const change={id:"merge-sorted-array",revision:0,completed:true,bookmarked:false,revisit:false,note:"",reviewed:false};
+  expect((await practice(bound,{...change,id:"invalid/id"})).status).toBe("invalid");
+  expect((await practice(bound,{...change,owner_id:"b"})).status).toBe("invalid");
+  expect((await practice({...bound,sessionId:"old"},change)).status).toBe("denied");
+  expect(fetchMock).not.toHaveBeenCalled();
+  const data={topics:[],questions:[],entries:[],today:"2026-12-25",activity:{},zone:"UTC"};
+  fetchMock.mockResolvedValueOnce(Response.json(data));
+  expect(await practice(bound,change)).toEqual({status:"ok",data});
+  const [url,init]=fetchMock.mock.calls[0];
+  expect(url).toBe(config.origin+"/rest/v1/rpc/my_dsa");
+  expect(JSON.parse(init.body)).toEqual({p_change:change});
+  expect(new Headers(init.headers).get("x-preprocket-profile-gate")).toBe(config.gate);
+  expect((await practice(bound)).status).toBe("unavailable");
+  getSession.mockResolvedValue({userId:"a",id:"one",status:"revoked"});
+  expect((await practice(bound,change)).status).toBe("denied");
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+});

@@ -2,6 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { createClerkClient } from "@clerk/nextjs/server";
 import { vi } from "vitest";
 import { profileTestTarget } from "../profile-test-target";
+import { practice } from "@/features/dsa/server";
 import { runProfile } from "@/lib/supabase/server";
 
 // Only the Next request context is substituted. Clerk status, user data, session
@@ -20,6 +21,7 @@ export function check(ok:unknown):asserts ok {
 }
 
 export async function synthetic(owner:"A"|"B"|"C"|"D", exercise:(client:{
+  dsa:(input?:unknown)=>ReturnType<typeof practice>;
   request:(operation:Parameters<typeof runProfile>[1])=>ReturnType<typeof runProfile>;
   direct:(operation:string, body:object, anonymous?:boolean)=>Promise<number>;
   revoke:()=>Promise<void>;
@@ -49,6 +51,7 @@ export async function synthetic(owner:"A"|"B"|"C"|"D", exercise:(client:{
       check(claims.role==="authenticated" && claims.sid===sessionId && claims.sub===userId && claims.iss===process.env.PREPROCKET_CLERK_ISSUER);
       stage="hosted operations";
       await context.run({userId,sessionId,getToken:async()=>jwt},async()=>exercise({
+        dsa:input=>practice({userId,sessionId},input),
         request:async operation=>{
           const result=await runProfile({userId,sessionId},operation);
           stage=operation.kind+" "+result.status;

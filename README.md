@@ -55,3 +55,19 @@ to assess readiness for review.
 Read [AGENTS.md](AGENTS.md) for repository instructions. Follow the
 [Spec Kit workflow](.specify/memory/constitution.md#workflow-and-review) for major features.
 Obtain user authorization before pushing, merging or deploying.
+
+### DSA question bank
+
+Validate an ordered JSON array with `pnpm dsa:import path/to/questions.json`.
+The default [bank](content/dsa/questions.json) preserves 190 source rows from
+34 days in order. Six repeats share IDs, giving 184 unique completion records
+per student at full completion. Repeated rows merge named company tags and
+topic memberships. Anonymous extra company counts are excluded. The tags are
+source references, not verified interview reports. Use a stable ID and a
+`variant` for method-specific exercises sharing a practice link. The validator
+flags missing links. Day 10’s Count Inversions 2 needs a problem statement.
+The approved catalogue is available on preprocket-dev. The topic sheets save
+completion, bookmarks, notes and reviews per Clerk owner. The heatmap and streak
+count each question's first completion once. For future approved updates, see
+the [development history procedure](supabase/README.md). The importer's
+`--apply` mode retains omitted rows and relationships.

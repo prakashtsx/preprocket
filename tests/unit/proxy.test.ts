@@ -32,6 +32,7 @@ test.each([null, "pending"] as const)("rejected dashboard document preserves the
 test.each([
   ["/dashboard", "document", 1],
   ["/dashboard/nested", "empty", 1],
+  ["/dashboard/dsa", "document", 1],
   ["/dashboard/portfolio", "document", 1],
   ["/dashboard/portfolio/card", "document", 1],
   ["/sign-up/sso-callback", "document", 0],

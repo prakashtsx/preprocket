@@ -11,8 +11,9 @@ afterEach(cleanup);
 test("navigation keeps unavailable modules inert and hides a mismatched identity", () => {
   render(<Shell owner="one" compact={false}>Content</Shell>);
   expect(screen.queryByText("Private")).toBeNull();
-  expect(screen.getAllByText("Coming soon")).toHaveLength(4);
-  expect(screen.getAllByRole("button", {name:/Coming soon/})).toHaveLength(13);
+  expect(screen.getAllByText("Coming soon")).toHaveLength(3);
+  expect(screen.getAllByRole("button", {name:/Coming soon/})).toHaveLength(12);
+  expect(screen.getByRole("link",{name:"DSA Sheet"}).getAttribute("href")).toBe("/dashboard/dsa");
   expect(screen.getByRole("button", {name:/Aptitude, Reasoning & Verbal/})).toBeTruthy();
   expect(screen.getByRole("link",{name:"Dashboard"}).getAttribute("aria-current")).toBe("page");
   expect(screen.getByRole("link",{name:"Portfolio"}).getAttribute("href")).toBe("/dashboard/portfolio");

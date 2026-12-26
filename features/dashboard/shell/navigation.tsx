@@ -15,7 +15,7 @@ const groups = [
 ] as const;
 
 type NavigationProps = {
-  active: "Dashboard" | "Portfolio";
+  active: "Dashboard" | "Portfolio" | "DSA Sheet";
   compact?: boolean;
   account: () => void;
   logout: () => void;
@@ -38,7 +38,7 @@ function NavigationItems({active, compact, account, logout, close}: NavigationPr
   return (
     <>
       {groups.map(([group, entries]) => {
-        const upcoming = group !== "Overview" && group !== "Account";
+        const upcoming = group !== "Overview" && group !== "Account" && group !== "Preparation";
         const section = (
           <div role="group" aria-label={group} className="shrink-0 px-2">
             <div className="flex min-h-[clamp(.625rem,2.25cqh,1.5rem)] items-center px-3">
@@ -50,7 +50,7 @@ function NavigationItems({active, compact, account, logout, close}: NavigationPr
                   {upcoming && (
                     <span title="Coming soon" className="flex items-center gap-1 text-[10px]">
                       <LockKeyhole className="size-2.5" aria-hidden />
-                      <span className={group === "Preparation" ? undefined : "sr-only"}>Coming soon</span>
+                      <span className="sr-only">Coming soon</span>
                     </span>
                   )}
                 </div>
@@ -58,7 +58,7 @@ function NavigationItems({active, compact, account, logout, close}: NavigationPr
             </div>
             {entries.map(([label, Icon]) => {
               const action = label === "Settings" ? account : label === "Sign Out" ? logout : undefined;
-              const href = label === "Dashboard" ? "/dashboard" : label === "Portfolio" ? "/dashboard/portfolio" : undefined;
+              const href = label === "Dashboard" ? "/dashboard" : label === "Portfolio" ? "/dashboard/portfolio" : label === "DSA Sheet" ? "/dashboard/dsa" : undefined;
               const future = !action && !href;
               const title = label + (future ? " · Coming soon" : "");
               const style = "flex min-h-[clamp(1.5rem,4.7cqh,2.75rem)] w-full items-center rounded-lg text-left text-[clamp(.8125rem,1.95cqh,.9375rem)] leading-4 tracking-[-.005em] focus-visible:outline-teal-700 focus-visible:-outline-offset-2 motion-safe:transition-colors dark:focus-visible:outline-teal-300";

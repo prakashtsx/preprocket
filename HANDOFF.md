@@ -1,4 +1,54 @@
-# PrepRocket · Feature 001 handoff · 2026-12-16
+# PrepRocket · Current handoff · 2026-12-26
+
+**Feature 005 — DSA Preparation** is on `005-dsa-preparation`, based on
+`004-supabase` at `9649632`. The owner approved a development checkpoint
+for topic-wise preparation and persistent learning progress on this branch.
+Merge and production deployment remain outside that approval.
+
+## Where we stopped
+
+- Open `/dashboard/dsa` with `pnpm dev`. Three animated cards lead to the
+  topic grid and two coming-soon pages for patterns and companies. No questions
+  on the landing page. Dashboard and Portfolio redesigns are deferred.
+- [The bank](content/dsa/questions.json) contains the full pasted list across
+  34 days and 14 topics. All 190 rows are retained. Six repeats share progress,
+  giving 184 unique problems. Keep the 67 named companies as reference tags only.
+  183 unique problems have practice links. Day 10, **Count Inversions 2**, needs
+  the exact statement or URL. Keep it separate from Count Inversions for now.
+- [DSA components and logic](features/dsa/) cover filters, company tags, notes,
+  bookmarks, revision, self-reported completion, progress, streaks and heatmap.
+  First completions count once per owner and question. Keep external account
+  synchronization, code execution, submissions and AI out of scope.
+- Company popovers use local logos and keep initials for Accolite, Directi
+  and Media.Net. The hosted bank preserves all 67 original labels.
+
+## Hosted development checkpoint
+
+The owner approved the two DSA migrations and import on `preprocket-dev`
+(`cnpohqjrcsawcsgrwskv`). Both applied. The database contains 184 questions,
+14 topics and 67 company labels. The 188 topic, 186 pattern and 526 company
+associations match the local bank. All ten new tables enforce RLS. Two
+independent generations of the database types matched.
+
+The archived `20261222000500_coding_accounts.sql` matched the hosted migration
+after normalizing formatting. The [development history procedure](supabase/README.md)
+kept it in an isolated working directory. All six versions matched there
+and the final dry run was empty. Leave the historical data intact.
+
+The hosted integration check used two synthetic Clerk owners. Completion,
+bookmarks, notes and reviews survived a fresh session. Undo and redo
+preserved first-completion activity. The other owner saw no change.
+A one-time signed-in Chromium check confirmed progress, heatmap, streak and
+saved state after navigation and refresh. The focused run passed 23 offline
+tests, targeted ESLint and strict TypeScript. No production work or deployment.
+
+Local recovery copies are in the ignored `backups/2026-12-25-dsa/` directory.
+The archive predates the December 26 changes. Historical SQL is
+stored separately for reference only. No credentials are included.
+
+---
+
+## Archived · Feature 001 handoff · 2026-12-16
 
 **STOP at T031.** The owner approved T020. T001–T030 and T031a–i revisions are checked.
 Home is assembled and awaits visual and structural approval. Do not start T032

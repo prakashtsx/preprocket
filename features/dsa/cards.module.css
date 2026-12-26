@@ -1,0 +1,80 @@
+.card {
+  --tone: #0d9488;
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.4rem;
+  background: var(--border);
+  padding: 1px;
+  box-shadow: 0 4px 16px #00000006;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card[data-path="pattern"] { --tone: #8b5cf6; }
+.card[data-path="company"] { --tone: #3483ed; }
+:global(.dark) .card[data-path="topic"] { --tone: #2dd4bf; }
+:global(.dark) .card[data-path="pattern"] { --tone: #b197ff; }
+:global(.dark) .card[data-path="company"] { --tone: #60a5fa; }
+.panel {
+  border-radius: calc(1.4rem - 1px);
+  background: var(--card);
+  overflow: hidden;
+}
+.art {
+  color: var(--tone);
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(10.75rem, 23dvh, 14.5rem);
+  background: radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--tone) 10%, transparent),transparent 74%);
+}
+.diagram { position:absolute; height: 84%; width: 92%; overflow:visible; }
+.logos {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width: min(86%, 365px);
+}
+.tile { width: 30%; flex: none; transition: transform .4s ease; }
+.tile + .tile { margin-left: -5%; }
+.tile:nth-child(1) { transform:translateY(11%) rotate(-13deg); }
+.tile:nth-child(2) { transform:translateY(-9%) rotate(-6deg); }
+.tile:nth-child(3) { transform:translateY(-9%) rotate(6deg); }
+.tile:nth-child(4) { transform:translateY(11%) rotate(13deg); }
+.tile > div {
+  display:grid;
+  place-items:center;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background:white;
+  box-shadow: 0 10px 18px -7px #09254728, 0 0 0 1px #64748b23, inset 0 -3px 4px #e2e8f033;
+}
+.card:is(:hover,:focus-visible) {
+  box-shadow: 0 12px 36px -15px color-mix(in srgb, var(--tone) 32%, transparent);
+  background: color-mix(in srgb, var(--tone) 50%, var(--border));
+}
+.trace { opacity:0; stroke-dasharray:24 100; }
+.pulse { opacity:.06; }
+@media (prefers-reduced-motion: no-preference) {
+  .trace { animation: trace 5s ease-in-out infinite; }
+  .pulse { animation: pulse 5s ease-out infinite; }
+  .window { animation: slide 7.5s ease-in-out infinite; }
+  .tile > div { animation: float 5s ease-in-out infinite; }
+  .card:is(:hover,:focus-visible) { transform:translateY(-4px); }
+  .card:is(:hover,:focus-visible) .tile:nth-child(1) { transform:translate(-8%,6%) rotate(-16deg); }
+  .card:is(:hover,:focus-visible) .tile:nth-child(4) { transform:translate(8%,6%) rotate(16deg); }
+}
+@keyframes trace {
+  0% {stroke-dashoffset:24;opacity:0}
+  5%,16% {opacity:1}
+  22%,100% {stroke-dashoffset:-100;opacity:0}
+}
+@keyframes pulse {
+  0%,30%,100% {opacity:.06}
+  7% {opacity:.38}
+}
+@keyframes slide {
+  0%,12%,96%,100% {transform:translateX(0)}
+  19%,27%,81%,89% {transform:translateX(46px)}
+  34%,42%,66%,74% {transform:translateX(92px)}
+  50%,58% {transform:translateX(138px)}
+}
+@keyframes float { 50% {transform:translateY(-5px)} }
